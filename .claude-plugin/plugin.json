@@ -1,0 +1,7 @@
+{
+  "name": "agents-crew",
+  "version": "0.2.0",
+  "description": "Pixel costumes per agent (studio crew, construction team, Clawd with props) in place of savvy-progress crabs in the Agents panel and progress band",
+  "author": { "name": "dhiepraaa" },
+  "license": "MIT"
+}

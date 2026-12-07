@@ -1,0 +1,11 @@
+{
+  "name": "agents-crew",
+  "owner": { "name": "dhiepraaa" },
+  "plugins": [
+    {
+      "name": "agents-crew",
+      "source": "./",
+      "description": "Pixel costumes per agent in place of savvy-progress crabs"
+    }
+  ]
+}
