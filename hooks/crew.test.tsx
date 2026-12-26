@@ -80,3 +80,16 @@ test('Explore: the crab holds a sweeping magnifying glass', async ($, on) => {
   expect(src).toContain('#D97757')
   await ui.unmount()
 })
+
+test('game team: every agent gets its own costume', async ($, on) => {
+  const names = ['game-producer', 'game-designer', 'game-programmer', 'game-artist', 'game-audio', 'game-qa']
+  on('state.get', () => ({ value: { value: [], version: 1 } }))
+  on('ui.render', ($, e) => {
+    const { Svg, Box } = $.ui.resolve(e) as any
+    return <Box>{names.map(n => <Svg source={row(n)} alt={n} width={300} height={66} />)}</Box>
+  })
+  const ui = await $.ui.mount(PANE as any)
+  const all = await sources(ui)
+  names.forEach((n, i) => expect(all[i]).toContain(`c-${n} run`))
+  await ui.unmount()
+})

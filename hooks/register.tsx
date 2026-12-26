@@ -244,6 +244,62 @@ Object.assign(STUDIO, {
   },
 })
 
+// ---------- Game development team (matched by agent name) ----------
+
+// A cap with its brim to one side, in the role's colour.
+const cap = (f: Fill, c: string, dark: string, back = false): void => {
+  f(11, 4, 8, 1, c); f(10, 5, 10, 3, c); f(14, 4, 2, 1, dark)
+  f(back ? 6 : 19, 7, 5, 1, dark)
+}
+
+Object.assign(STUDIO, {
+  // Game producer: purple cap; a task board whose last card hops into place.
+  'game-producer': (f: Fill) => {
+    person(f, { hair: '#3B2A20', shirt: '#4B3A8C', armFront: -4 })
+    cap(f, '#7F5AF0', '#5B3CC4')
+    f(21, 1, 9, 9, '#3A3A3C'); f(22, 2, 7, 7, '#F8F6F1'); f(24, 2, 1, 7, '#B8BCC4'); f(27, 2, 1, 7, '#B8BCC4')
+    f(22, 3, 2, 2, '#D63B2F'); f(22, 6, 2, 2, '#E8B923'); f(25, 3, 2, 2, '#378ADD')
+    f(28, 6, 1, 2, '#2E9D5B', 'hop'); f(25, 6, 2, 2, '#2E9D5B', 'hop')
+  },
+  // Game designer: orange beanie; a big die bounces in the hand.
+  'game-designer': (f: Fill) => {
+    person(f, { hair: '#5A3A22', shirt: '#1F8A84' })
+    f(14, 2, 2, 1, '#F8F6F1'); f(12, 3, 6, 1, '#F26B1D'); f(11, 4, 8, 2, '#F26B1D'); f(10, 6, 10, 2, '#C24E0E')
+    stamp(f, 21, 10, ['.sssssss.', 'swwwwwwws', 'swkwwwkws', 'swwwwwwws', 'swwwkwwws', 'swwwwwwws', 'swkwwwkws', 'swwwwwwws', '.sssssss.'], { w: '#F8F6F1', k: '#D63B2F', s: '#8E929A' }, 'hop')
+  },
+  // Game programmer: hood up; green code flickers on a black laptop.
+  'game-programmer': (f: Fill) => {
+    person(f, { hair: '#1F1E1D', shirt: '#3E4C63' })
+    f(11, 4, 8, 2, '#3E4C63'); f(9, 5, 2, 7, '#3E4C63'); f(19, 5, 2, 7, '#3E4C63'); f(11, 6, 8, 1, '#2C374A')
+    f(18, 11, 11, 7, '#8E929A'); f(19, 12, 9, 5, '#101418'); f(17, 18, 13, 1, '#5A5A58')
+    f(20, 13, 3, 1, '#4ADE80', 'scr'); f(21, 14, 5, 1, '#7FD3FF', 'scr'); f(21, 15, 3, 1, '#4ADE80', 'scr')
+  },
+  // Game artist: pink hair; the stylus draws a pixel monster on a canvas.
+  'game-artist': (f: Fill) => {
+    person(f, { hair: '#E0559A', shirt: '#F2C14E' })
+    f(9, 7, 2, 5, '#E0559A'); f(19, 7, 2, 5, '#E0559A')
+    f(20, 11, 9, 9, '#7A4A26'); f(21, 12, 7, 7, '#1B1B3A')
+    stamp(f, 21, 13, ['..m.m..', '.mmmmm.', 'mmkmkmm', 'm.mmm.m', '..m.m..'], { m: '#4ADE80', k: '#F8F6F1' })
+    f(28, 7, 1, 4, '#378ADD', 'pen'); f(28, 11, 1, 1, '#E0559A', 'pen')
+  },
+  // Game audio: cat-ear headset; a music note hops and the sound waves pulse.
+  'game-audio': (f: Fill) => {
+    person(f, { hair: '#2A1C14', shirt: '#D9622B' })
+    f(10, 4, 10, 1, '#22B8CF'); f(9, 5, 1, 3, '#22B8CF'); f(20, 5, 1, 3, '#22B8CF')
+    f(10, 2, 1, 2, '#22B8CF'); f(11, 3, 1, 1, '#22B8CF'); f(19, 2, 1, 2, '#22B8CF'); f(18, 3, 1, 1, '#22B8CF')
+    f(8, 8, 3, 3, '#0E7C8C'); f(19, 8, 3, 3, '#0E7C8C')
+    stamp(f, 23, 11, ['.ccccc', '.ccccc', '.c...c', '.c...c', 'cc..cc', 'cc..cc'], { c: '#22B8CF' }, 'hop')
+    f(5, 8, 1, 3, '#F26B1D', 'wave'); f(3, 7, 1, 5, '#F26B1D', 'wav2')
+  },
+  // Game QA: red cap worn backwards, gamepad in hand; the bug it found blinks.
+  'game-qa': (f: Fill) => {
+    person(f, { hair: '#6B4A2E', shirt: '#3B78C9' })
+    cap(f, '#D63B2F', '#A3202E', true)
+    stamp(f, 17, 14, ['.ggggggggg.', 'ggwgggggrgg', 'gwwwgggygbg', 'ggwggggggg.', 'ggg.....ggg'], { g: '#3A3A3C', w: '#F8F6F1', r: '#FF5A4F', y: '#F5C542', b: '#7FD3FF' })
+    stamp(f, 22, 2, ['g.....g', '.g.g.g.', '..ggg..', 'g.rrr.g', '.rkrkr.', 'grrrrrg', '.rkrkr.', 'g.rrr.g'], { g: '#8E929A', k: '#1F1E1D', r: '#D63B2F' }, 'wave')
+  },
+})
+
 // ---------- Claude Code's own agents: the pixel Clawd with a prop ----------
 const CLAY = '#D97757'
 

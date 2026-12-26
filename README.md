@@ -6,6 +6,7 @@ A Claude Code mod that dresses up the agents in the savvy-progress **Agents** pa
 |---|---|
 | Animation studio: `studio-director`, `story-writer`, `art-director`, `animator`, `sound-voice`, `editor-post`, `qc-reviewer`, `channel-strategist` | Studio crew with their own props (clapperboard, pen, palette, mic, …) |
 | Construction team: `project-manager`, `engineer`, `hrd`, `procurement`, `hse`, `project-control`, `finance`, `sdcc`, `arsitek` | Pixel workers with hard hats in role colors |
+| Game team: `game-producer`, `game-designer`, `game-programmer`, `game-artist`, `game-audio`, `game-qa` | Game crew with caps, hoodies and headsets, each with a prop (task board, die, code laptop, pixel canvas, music note, gamepad and bug) |
 | Claude Code's own: `claude`, `general-purpose`, `Plan`, `Explore`, `web-fetch`, `claude-code-guide`, `statusline-setup`, `fork` | Pixel Clawd with a prop (Explore carries a swinging magnifying glass) |
 | Any other agent | A worker by model tier (fable, heavy, careful, medium, light) |
 
