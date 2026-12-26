@@ -375,6 +375,9 @@ const STUDIO_CSS = `<style>
 @media (prefers-reduced-motion: reduce){.run g{animation:none!important}}
 </style>`
 
+// A name an agent can have, such as "constructor", is not one of a table's own keys.
+const own = <T,>(table: Record<string, T>, key: string): T | undefined => (Object.hasOwn(table, key) ? table[key] : undefined)
+
 // Same grouping as savvy-progress: body and props in `bd`, legs outside it.
 const draw = (costume: string): string => {
   const groups = new Map<string, string[]>([['bd', []]])
@@ -382,20 +385,21 @@ const draw = (costume: string): string => {
     if (!groups.has(cls)) groups.set(cls, [])
     groups.get(cls)?.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`)
   }
-  const studio = STUDIO[costume]
+  const studio = own(STUDIO, costume)
   if (studio) studio(f)
-  else (ROLES[costume] ?? ROLES.other)!(f, TIER_COLOR[costume] ?? '#888780')
+  else (own(ROLES, costume) ?? ROLES.other)!(f, own(TIER_COLOR, costume) ?? '#888780')
   const group = (cls: string) => `<g class="${cls}">${(groups.get(cls) ?? []).join('')}</g>`
   const props = [...groups.keys()].filter(k => k !== 'bd' && k !== 'la' && k !== 'lb')
   return `<g class="bd">${(groups.get('bd') ?? []).join('')}${props.map(group).join('')}</g>${group('la')}${group('lb')}`
 }
 
-const CRAB = /<g class="c-([a-z]+)( run)?">[\s\S]*?<g class="la">[\s\S]*?<\/g><g class="lb">[\s\S]*?<\/g><\/g>/g
+// One crab, whatever white space is between its parts; it never runs on into the next one.
+const CRAB = /<g class="c-([a-z]+)( run)?">(?:(?!<g class="c-)[\s\S])*?<g class="la">(?:(?!<g )[\s\S])*?<\/g>\s*<g class="lb">(?:(?!<g )[\s\S])*?<\/g>\s*<\/g>/g
 
 // "studio-director", or "plugin:studio-director" for a plugin's agent.
 const studioName = (type: string): string | null => {
   const name = type.split(':').pop()?.trim() ?? ''
-  return STUDIO[name] ? name : null
+  return own(STUDIO, name) ? name : null
 }
 
 // An expanded agent row names a non-savvy agent in its first coloured tspan.
@@ -416,7 +420,7 @@ const swapSvg = (svg: string, queue: (string | null)[]): string => {
     i++
     const studio = named ?? fromQueue
     const role = studio && costume === 'other' ? studio : costume
-    if (STUDIO[role]) isStudio = true
+    if (own(STUDIO, role)) isStudio = true
     return `<g class="c-${role}${run ?? ''}">${draw(role)}</g>`
   })
   return isStudio ? out.replace(/(<svg[^>]*>)/, `$1${STUDIO_CSS}`) : out

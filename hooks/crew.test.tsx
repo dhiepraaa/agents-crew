@@ -93,3 +93,31 @@ test('game team: every agent gets its own costume', async ($, on) => {
   names.forEach((n, i) => expect(all[i]).toContain(`c-${n} run`))
   await ui.unmount()
 })
+
+test('an agent named like a built-in object property keeps the plain worker', async ($, on) => {
+  const names = ['constructor', 'toString', '__proto__']
+  on('state.get', () => ({ value: { value: names.map(type => ({ type, status: 'running' })), version: 1 } }))
+  on('ui.render', ($, e) => {
+    const { Svg, Box } = $.ui.resolve(e) as any
+    return <Box>{names.map(n => <Svg source={row(n)} alt={n} width={300} height={66} />)}<Svg source={compact} alt="c" width={300} height={32} /></Box>
+  })
+  const ui = await $.ui.mount(PANE as any)
+  for (const src of await sources(ui)) {
+    expect(src).toContain('c-other run')
+    expect(src).toContain('#F26B1D') // the worker's vest: the crab was redrawn
+  }
+  await ui.unmount()
+})
+
+test('white space between the parts of a crab never merges it with the next one', async ($, on) => {
+  on('state.get', () => ({ value: { value: AGENTS, version: 1 } }))
+  const spaced = crab(true).replace('</g><g class="lb">', '</g>\n <g class="lb">').replace('</g></g></g>', '</g>\n</g></g>')
+  on('ui.render', ($, e) => {
+    const { Svg, Box } = $.ui.resolve(e) as any
+    return <Box><Svg source={`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="32">${spaced}${crab(false)}${crab(false)}</svg>`} alt="c" width={300} height={32} /></Box>
+  })
+  const ui = await $.ui.mount(PANE as any)
+  const [src] = await sources(ui)
+  expect(src!.match(/class="c-[\w-]+/g)).toEqual(['class="c-animator', 'class="c-qc-reviewer', 'class="c-general-purpose'])
+  await ui.unmount()
+})
